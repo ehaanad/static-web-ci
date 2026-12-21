@@ -20,7 +20,7 @@ jobs:
 
       - name: 2. Build Docker image
         # two tags: latest + the commit SHA
-        run: docker build -t $IMAGE:latest -t $IMAGE:${{ github.sha }} .
+        run: docker build -t "${IMAGE}:latest" -t "${IMAGE}:${{ github.sha }}" .
 
       - name: 2b. Add version tag (only when a v* tag is pushed)
         if: github.ref_type == 'tag'
